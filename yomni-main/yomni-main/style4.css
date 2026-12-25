@@ -1,0 +1,201 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+  background: 
+    radial-gradient(circle at 20% 15%, rgba(30, 144, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 45%, rgba(15, 76, 175, 0.4) 0%, transparent 50%),
+    linear-gradient(135deg, #04122b 0%, #0a2d6b 50%, #030b1c 100%);    color: white;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 290px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+  background: 
+    radial-gradient(circle at 20% 15%, rgba(30, 144, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 45%, rgba(15, 76, 175, 0.4) 0%, transparent 50%),
+    linear-gradient(135deg, #04122b 0%, #0a2d6b 50%, #030b1c 100%);    position: relative;
+    overflow: hidden;
+}
+
+/* Motif damier en haut à droite */
+.checkered-top-right {
+  position: absolute;
+  top: -20px;
+  right: -30px;
+  width: 280px;
+  height: 220px;
+  background-image: conic-gradient(
+    rgba(255, 255, 255, 0.25) 90deg, 
+    transparent 90deg 180deg, 
+    rgba(255, 255, 255, 0.25) 180deg 270deg, 
+    transparent 270deg
+  );
+  background-size: 45px 45px;
+  transform: skewX(-18deg) rotate(8deg);
+  mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.logo {
+    font-size: 130px;
+    margin-right: 40px;
+}
+
+.title h1 {
+    font-size: 65px;
+    font-weight: 900;
+    font-style: italic;
+    color: white;
+}
+
+.title h2 {
+    font-size: 75px;
+    font-weight: 900;
+    font-style: italic;
+    color: #00c8ff;
+}
+
+/* CARDS CONTAINER */
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 15px;
+}
+
+/* CARD DESIGN */
+
+.card {
+    width: 20%;
+    background: linear-gradient(180deg, #001c50, #000923);
+    border: 4px solid #008cff;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 0 15px #008cff;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #00c8ff;
+}
+
+/* CARD IMAGE */
+
+.card img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+}
+
+/* CARD TITLE */
+
+.card h3 {
+    background: linear-gradient(90deg, #006cff, #003bb5);
+    color: white;
+    padding: 20px 8px;
+    font-size: 21px;
+    font-weight: 900;
+    font-style: italic;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* CARD PARAGRAPH */
+
+.card p {
+    font-size: 17px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 20px 12px;
+    min-height: 160px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 20px;
+    padding: 30px;
+  background: 
+    radial-gradient(circle at 20% 15%, rgba(30, 144, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 45%, rgba(15, 76, 175, 0.4) 0%, transparent 50%),
+    linear-gradient(135deg, #04122b 0%, #0a2d6b 50%, #030b1c 100%);
+        border-top: 4px solid #008cff;
+    text-align: right;
+}
+
+footer h2 {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 1000px) {
+
+    .container {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 45%;
+    }
+
+    header {
+        height: auto;
+        padding: 30px;
+    }
+
+    .title h1 {
+        font-size: 45px;
+    }
+
+    .title h2 {
+        font-size: 50px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 95%;
+    }
+
+    .bike {
+        font-size: 65px;
+        margin-right: 15px;
+    }
+
+    .title h1 {
+        font-size: 30px;
+    }
+
+    .title h2 {
+        font-size: 35px;
+    }
+
+    footer h2 {
+        font-size: 20px;
+    }
+}

@@ -1,0 +1,402 @@
+/* =========================================
+   RESET & VARIABLES
+   ========================================= */
+:root {
+  --bg-dark: #030b1c;
+  --bg-blue-mid: #092456;
+  --accent-cyan: #1e90ff;
+  --accent-bright: #38b6ff;
+  --card-bg: #071936;
+  --card-border: #2b7de9;
+  --text-white: #ffffff;
+  --text-gray: #e2e8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   FOND ET DÉCORS GLOBAUX
+   ========================================= */
+.page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: 
+    radial-gradient(circle at 20% 15%, rgba(30, 144, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 45%, rgba(15, 76, 175, 0.4) 0%, transparent 50%),
+    linear-gradient(135deg, #04122b 0%, #0a2d6b 50%, #030b1c 100%);
+  overflow: hidden;
+}
+
+/* Motif damier en haut à droite */
+.checkered-top-right {
+  position: absolute;
+  top: -20px;
+  right: -30px;
+  width: 280px;
+  height: 220px;
+  background-image: conic-gradient(
+    rgba(255, 255, 255, 0.25) 90deg, 
+    transparent 90deg 180deg, 
+    rgba(255, 255, 255, 0.25) 180deg 270deg, 
+    transparent 270deg
+  );
+  background-size: 45px 45px;
+  transform: skewX(-18deg) rotate(8deg);
+  mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Motif damier en bas à gauche */
+.checkered-bottom-left {
+  position: absolute;
+  bottom: 0;
+  left: -20px;
+  width: 48%;
+  height: 60px;
+  background-image: conic-gradient(
+    rgba(255, 255, 255, 0.85) 90deg, 
+    #061838 90deg 180deg, 
+    rgba(255, 255, 255, 0.85) 180deg 270deg, 
+    #061838 270deg
+  );
+  background-size: 38px 38px;
+  transform: skewX(-35deg);
+  z-index: 2;
+  border-top: 2px solid var(--accent-bright);
+}
+
+/* =========================================
+   EN-TÊTE (HEADER & NAVIGATION)
+   ========================================= */
+.header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 4%;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Visuel du motard à gauche du titre */
+.hero-rider {
+  width: 150px;
+  height: 110px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(56, 182, 255, 0.5);
+  box-shadow: 0 0 25px rgba(30, 144, 255, 0.6);
+  transform: skewX(-10deg);
+}
+
+.hero-rider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: skewX(10deg) scale(1.1);
+}
+
+/* Titre principal */
+.logo-text h1 {
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  line-height: 0.92;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.logo-text .white-text {
+  display: block;
+  color: #ffffff;
+}
+
+.logo-text .blue-text {
+  display: block;
+  background: linear-gradient(180deg, #5cc6ff 0%, #1675e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(30, 144, 255, 0.4));
+}
+
+/* Slogan sous le titre */
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.tagline .line {
+  height: 2px;
+  width: 30px;
+  background-color: var(--accent-bright);
+}
+
+.tagline p {
+  font-family: 'Exo 2', sans-serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: #e0f2fe;
+}
+
+/* Barre de navigation */
+.navbar {
+  background: rgba(6, 24, 58, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 182, 255, 0.4);
+  border-radius: 12px;
+  padding: 6px 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.navbar li {
+  position: relative;
+}
+
+/* Séparateurs verticaux entre les liens */
+.navbar li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.navbar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-white);
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  background: linear-gradient(135deg, #2589ff 0%, #0d52bd 100%);
+  box-shadow: 0 0 15px rgba(37, 137, 255, 0.5);
+}
+
+/* =========================================
+   GRILLE DES 5 CARTES
+   ========================================= */
+.cards-container {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  padding: 15px 4% 35px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.card {
+  background: linear-gradient(180deg, #0b2554 0%, #05132e 100%);
+  border: 2px solid var(--card-border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 15px rgba(56, 182, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #66c2ff;
+  box-shadow: 0 18px 35px rgba(20, 115, 230, 0.45);
+}
+
+/* Image en haut de la carte */
+.card-image {
+  height: 230px;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 2px solid rgba(56, 182, 255, 0.4);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-image img {
+  transform: scale(1.06);
+}
+
+/* Bandeau titre de la carte */
+.card-banner {
+  background: linear-gradient(90deg, #1665d8 0%, #2b8eff 50%, #1252b5 100%);
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-banner i {
+  font-size: 1.2rem;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.card-banner h2 {
+  font-family: 'Exo 2', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Texte descriptif */
+.card-body {
+  padding: 18px 16px 12px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-body p {
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--text-gray);
+  font-weight: 500;
+}
+
+/* 3 petites barres inclinées en bas de chaque carte */
+.card-footer-stripes {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding-bottom: 14px;
+}
+
+.card-footer-stripes span {
+  width: 8px;
+  height: 10px;
+  background-color: var(--accent-cyan);
+  transform: skewX(-25deg);
+  border-radius: 1px;
+}
+
+/* =========================================
+   PIED DE PAGE (FOOTER)
+   ========================================= */
+.footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  background: linear-gradient(90deg, transparent 35%, #072152 60%, #1049a8 100%);
+  border-top: 2px solid rgba(56, 182, 255, 0.4);
+}
+
+.footer-bar {
+  padding: 16px 4% 16px 60px;
+  background: linear-gradient(90deg, #0b3580 0%, #1868db 100%);
+  clip-path: polygon(35px 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.footer-bar p {
+  font-family: 'Exo 2', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================
+   RESPONSIVE (TABLETTES & MOBILES)
+   ========================================= */
+@media (max-width: 1200px) {
+  .cards-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .hero-rider {
+    display: none;
+  }
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+  .checkered-bottom-left {
+    display: none;
+  }
+  .footer-bar {
+    width: 100%;
+    clip-path: none;
+    text-align: center;
+    padding: 14px;
+  }
+}

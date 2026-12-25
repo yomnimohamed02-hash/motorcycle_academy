@@ -1,0 +1,329 @@
+/* Réinitialisation de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    --bg-dark: #030b1c;
+  --bg-blue-mid: #092456;
+    font-family: 'Exo 2', sans-serif;
+    /* background-color: #020b1c; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+      background: 
+    radial-gradient(circle at 20% 15%, rgba(30, 144, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 45%, rgba(15, 76, 175, 0.4) 0%, transparent 50%),
+    linear-gradient(135deg, #04122b 0%, #0a2d6b 50%, #030b1c 100%);
+}
+
+/* Conteneur principal façon affiche */
+.poster-container {
+    /* width: 100%;
+    max-width: 1280px; */
+    /* background: radial-gradient(circle at top center, #0055cc 0%, #002666 50%, #001033 100%);
+    border-radius: 12px; */
+    /* overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); */
+    position: relative;
+    color: #ffffff;
+   
+}
+
+/* Motif damier en haut à droite */
+.checkered-top-right {
+  position: absolute;
+  top: -20px;
+  right: -30px;
+  width: 280px;
+  height: 220px;
+  background-image: conic-gradient(
+    rgba(255, 255, 255, 0.25) 90deg, 
+    transparent 90deg 180deg, 
+    rgba(255, 255, 255, 0.25) 180deg 270deg, 
+    transparent 270deg
+  );
+  background-size: 45px 45px;
+  transform: skewX(-18deg) rotate(8deg);
+  mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ================= EN-TÊTE ================= */
+.hero-header {
+    position: relative;
+    padding: 35px 40px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.title-block {
+    text-align: center;
+    z-index: 3;
+}
+
+.subtitle {
+    font-size: 2.2rem;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.6);
+    margin-bottom: -10px;
+}
+
+.main-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 3px;
+    color: #00d2ff;
+    text-transform: uppercase;
+    /* Contour et ombre portée pour l'effet 3D */
+    -webkit-text-stroke: 2px #001a4d;
+    text-shadow: 
+        0 4px 0 #004499,
+        0 8px 15px rgba(0, 0, 0, 0.7);
+}
+
+.header-bike-left {
+    position: absolute;
+    left: 20px;
+    bottom: -10px;
+    height: 190px;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.6));
+}
+
+.header-bike-right {
+    position: absolute;
+    right: 60px;
+    bottom: -15px;
+    height: 200px;
+    object-fit: contain;
+    opacity: 0.35;
+    mix-blend-mode: luminosity;
+    z-index: 1;
+}
+
+/* Rayures décoratives en haut à droite */
+.decor-stripes-top {
+    position: absolute;
+    top: 0;
+    right: 30px;
+    width: 120px;
+    height: 30px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #ffffff,
+        #ffffff 15px,
+        transparent 15px,
+        transparent 30px
+    );
+    opacity: 0.8;
+}
+
+/* ================= GRILLE DE CARTES ================= */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    padding: 10px 35px 35px;
+    position: relative;
+    z-index: 4;
+}
+
+/* Style individuel de chaque carte */
+.moto-card {
+    background: linear-gradient(180deg, #003a99 0%, #001a4d 100%);
+    border: 3px solid #66c2ff;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 195, 255, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moto-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 210, 255, 0.4);
+    border-color: #ffffff;
+}
+
+/* Zone image de la carte */
+.card-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-bottom: 3px solid #00aaff;
+    background-color: #001a4d;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.moto-card:hover .card-image img {
+    transform: scale(1.06);
+}
+
+/* Contenu texte de la carte */
+.card-content {
+    padding: 16px 14px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.card-icon {
+    font-size: 1.3rem;
+    color: #ffffff;
+    filter: drop-shadow(0 0 5px #00d2ff);
+}
+
+.card-header h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.card-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #66c2ff, transparent);
+    margin: 4px 0 10px;
+}
+
+.card-content p {
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: #e6f2ff;
+    margin-bottom: 14px;
+}
+
+/* 3 petites barres obliques en bas de chaque carte */
+.card-stripes {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.card-stripes span {
+    display: inline-block;
+    width: 14px;
+    height: 7px;
+    background-color: #00d2ff;
+    transform: skewX(-30deg);
+    border-radius: 1px;
+}
+
+/* ================= PIED DE PAGE ================= */
+.poster-footer {
+    display: flex;
+    align-items: stretch;
+    height: 48px;
+    background-color: #000b1e;
+    border-top: 2px solid #0088ff;
+}
+
+/* Motif damier à gauche */
+.footer-checkers {
+    width: 45%;
+    background-image: 
+        linear-gradient(45deg, #ffffff 25%, transparent 25%), 
+        linear-gradient(-45deg, #ffffff 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #ffffff 75%), 
+        linear-gradient(-45deg, transparent 75%, #ffffff 75%);
+    background-size: 24px 24px;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    opacity: 0.85;
+    mask-image: linear-gradient(to right, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+}
+
+/* Bannière slogan à droite */
+.footer-banner {
+    width: 55%;
+    background: linear-gradient(90deg, #003380 0%, #000d26 100%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 40px;
+    clip-path: polygon(5% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.footer-banner span {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ================= RESPONSIVE (TABLETTES & MOBILES) ================= */
+@media (max-width: 1100px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .header-bike-left, .header-bike-right {
+        display: none;
+    }
+    .main-title {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px;
+    }
+    .main-title {
+        font-size: 2.5rem;
+    }
+    .subtitle {
+        font-size: 1.5rem;
+    }
+    .footer-checkers {
+        display: none;
+    }
+    .footer-banner {
+        width: 100%;
+        justify-content: center;
+        padding-right: 0;
+        clip-path: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
